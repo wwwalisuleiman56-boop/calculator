@@ -8,8 +8,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icons/icon-192.png">
-<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <style>
 :root{
   box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
@@ -31,7 +31,7 @@ body{background:linear-gradient(160deg,var(--bg1),var(--bg2));color:var(--text);
 @keyframes float{50%{transform:translate(30px,40px) scale(1.15)}}
 .app{position:relative;height:100%;max-width:480px;margin:0 auto;display:flex;flex-direction:column;padding:10px 12px 12px;direction:ltr;animation:in .7s ease both;overflow-y:auto}
 @keyframes in{from{opacity:0;transform:translateY(18px)}}
-.top{display:flex;justify-content:space-between;align-items:center;direction:rtl;padding:2px 4px 8px}
+.top{flex-shrink:0;display:flex;justify-content:space-between;align-items:center;direction:rtl;padding:2px 4px 8px}
 .brand{font-weight:800;font-size:18px}.brand span{color:var(--op)}
 .tools{display:flex;gap:7px}
 .ic{min-width:40px;height:38px;padding:0 10px;border-radius:13px;border:0;background:var(--panel);color:var(--text);font-size:15px;font-weight:700;backdrop-filter:blur(10px);box-shadow:var(--shadow);cursor:pointer;transition:transform .2s,background .2s}
@@ -44,9 +44,9 @@ body{background:linear-gradient(160deg,var(--bg1),var(--bg2));color:var(--text);
 @keyframes pop{from{transform:scale(.8);opacity:.3}}
 .shake{animation:shake .35s}
 @keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
-.sci{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;max-height:0;opacity:0;overflow:hidden;transition:max-height .45s ease,opacity .3s,margin .3s}
+.sci{flex-shrink:0;display:grid;grid-template-columns:repeat(5,1fr);gap:7px;max-height:0;opacity:0;overflow:hidden;transition:max-height .45s ease,opacity .3s,margin .3s}
 .sci.open{max-height:260px;opacity:1;margin-bottom:9px}
-.pad{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.pad{flex-shrink:0;display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
 .k{position:relative;overflow:hidden;border:0;color:var(--key-t);background:var(--key);font-weight:600;box-shadow:var(--shadow);cursor:pointer;transition:transform .12s;animation:in .5s ease both}
 .pad .k{height:min(10.5vh,70px);min-height:48px;border-radius:20px;font-size:25px}
 .sci .k{height:42px;border-radius:14px;font-size:15px;background:var(--sc);color:var(--sc-t)}
