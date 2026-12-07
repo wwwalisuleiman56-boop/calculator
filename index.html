@@ -25,7 +25,7 @@
   --key:rgba(255,255,255,.08);--key-t:#f3f1ff;--fn:rgba(160,140,255,.2);--fn-t:#c9bfff;--op:#7c6cf5;--eq:#00cfa6;--sc:rgba(0,207,166,.14);--sc-t:#6ff0d3;--shadow:0 6px 16px rgba(0,0,0,.35);}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0}
 html,body{height:100%}
-body{background:linear-gradient(160deg,var(--bg1),var(--bg2));color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;overflow:hidden;user-select:none;position:relative}
+body{background:radial-gradient(circle at 100% 0%,color-mix(in srgb,var(--op) 42%,transparent),transparent 46%),radial-gradient(circle at 0% 100%,color-mix(in srgb,var(--eq) 38%,transparent),transparent 46%),linear-gradient(160deg,var(--bg1),var(--bg2));color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;overflow:hidden;user-select:none;position:relative}
 .blob{position:fixed;border-radius:50%;opacity:.5;pointer-events:none}
 .b1{width:340px;height:340px;background:radial-gradient(circle,var(--op),transparent 68%);top:-60px;right:-60px}
 .b2{width:320px;height:320px;background:radial-gradient(circle,var(--eq),transparent 68%);bottom:-60px;left:-60px;animation-delay:-6s}
@@ -50,7 +50,7 @@ body{background:linear-gradient(160deg,var(--bg1),var(--bg2));color:var(--text);
 .pad{flex-shrink:0;display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
 .k{position:relative;overflow:hidden;border:0;color:var(--key-t);background:var(--key);font-weight:600;box-shadow:var(--shadow);cursor:pointer;transition:transform .12s}
 .pad .k{height:min(10.5vh,70px);min-height:48px;border-radius:var(--r,20px);font-size:25px}
-.sci .k{height:42px;border-radius:14px;font-size:15px;background:var(--sc);color:var(--sc-t)}
+.sci .k{box-shadow:none;height:42px;border-radius:14px;font-size:15px;background:var(--sc);color:var(--sc-t)}
 .sci .k.t{background:var(--op);color:#fff}
 .k:active{transform:scale(.9)}
 .k.fn{background:var(--fn);color:var(--fn-t)}
@@ -83,7 +83,6 @@ input,select{-webkit-user-select:text;user-select:text}
 </style>
 </head>
 <body>
-<div class="blob b1"></div><div class="blob b2"></div>
 <div class="app">
   <div class="top">
     <div class="brand">حاسبة <span>نَجم</span></div>
@@ -234,14 +233,15 @@ var sci=[
  ["MC"],["M+"],["M−"],["MR"],["Rand"]
 ];
 var skeys=[];
-sci.forEach(function(a,i){
+function buildSci(){sci.forEach(function(a,i){
   var b=document.createElement("button");b.className="k";b.textContent=a[0];
   if(a[0]==="2nd")attach(b,function(){second=!second;b.classList.toggle("t",second);
     skeys.forEach(function(s){if(s.a[2]){s.b.textContent=second?s.a[2]:s.a[0]}})});
   else if(/^(MC|M\+|M−|MR|Rand)$/.test(a[0]))attach(b,function(){memo(a[0])});
   else attach(b,function(){ins(second&&a[3]?a[3]:a[1])});
   $("sci").appendChild(b);skeys.push({b:b,a:a});
-});
+});}
+requestAnimationFrame(function(){setTimeout(buildSci,0)});
 
 /* ===== أزرار علوية ===== */
 $("sb").onclick=function(){var o=$("sci").classList.toggle("open");this.classList.toggle("on",o);store("najm_s",o?"1":"0")};
@@ -249,7 +249,7 @@ $("mb").onclick=function(){mode=mode==="DEG"?"RAD":"DEG";this.textContent=mode;s
 $("hb").onclick=function(){$("hist").classList.add("open")};
 $("hx").onclick=function(){$("hist").classList.remove("open")};
 $("hc").onclick=function(){hist=[];store("najm_h","[]");renderHist()};
-$("tb").onclick=function(){$("set").classList.add("open");return;
+$("tb").onclick=function(){renderSet();$("set").classList.add("open");return;
   var r=document.documentElement,d=r.getAttribute("data-theme")==="dark"||(!r.getAttribute("data-theme")&&matchMedia("(prefers-color-scheme:dark)").matches);
   var n=d?"light":"dark";r.setAttribute("data-theme",n);store("najm_t",n);
 };
@@ -291,7 +291,7 @@ function renderSet(){var sb=$("sbody");sb.innerHTML="";
   var r=row("المظهر");[["auto","تلقائي"],["light","فاتح"],["dark","داكن"],["black","أسود"]].forEach(function(m){r.appendChild(chip(m[1],S.t===m[0],function(){S.t=m[0];save()}))});
   r=row("اللون");PAL.forEach(function(p,i){var b=document.createElement("button");b.className="sw"+(S.c===i?" on":"");b.style.background="linear-gradient(135deg,"+p[0]+","+p[1]+")";b.onclick=function(){S.c=i;save()};r.appendChild(b)});
   r=row("شكل الأزرار");["حادة","عادية","دائرية"].forEach(function(l,i){r.appendChild(chip(l,S.r===i,function(){S.r=i;save()}))});
-  var vp=document.createElement("p");vp.className="ci";vp.textContent="الإصدار 8 · جاهزية الصفحة: "+Math.round(performance.now())+" مللي ثانية";sb.appendChild(vp);
+  var vp=document.createElement("p");vp.className="ci";var nv=performance.getEntriesByType("navigation")[0],pt=performance.getEntriesByType("paint")[0],q=function(x){return Math.round(x||0)};vp.textContent="الإصدار 9 | بدء SW: "+q(nv&&nv.workerStart)+" | وصول الصفحة: "+q(nv&&nv.responseEnd)+" | جاهزية: "+q(nv&&nv.domContentLoadedEventEnd)+" | أول ظهور: "+q(pt&&pt.startTime)+" (مللي ثانية)";sb.appendChild(vp);
   r=row("الاهتزاز عند اللمس");[["مفعّل",1],["متوقف",0]].forEach(function(o){r.appendChild(chip(o[0],S.h===o[1],function(){S.h=o[1];save()}))});
 }
 $("sx").onclick=function(){$("set").classList.remove("open")};
@@ -360,7 +360,8 @@ function renderConv(){
 }
 $("vb").onclick=function(){renderConv();$("cv").classList.add("open");if(cat==="العملات")fetchFX()};
 $("cx").onclick=function(){$("cv").classList.remove("open")};
-apply();renderSet();renderHist();show();
+apply();show();
+setTimeout(function(){renderSet();renderHist()},400);
 })();
 </script>
 <script>
