@@ -7,6 +7,7 @@
 <meta name="theme-color" content="#1b1640">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<script>try{var _t=JSON.parse(localStorage.getItem("najm_s2")||"{}");if(_t.t&&_t.t!=="auto")document.documentElement.setAttribute("data-theme",_t.t)}catch(e){}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -25,7 +26,8 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0}
 html,body{height:100%}
 body{background:linear-gradient(160deg,var(--bg1),var(--bg2));color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;overflow:hidden;user-select:none;position:relative}
-.blob{position:fixed;border-radius:50%;opacity:.5;animation:float 14s ease-in-out infinite;pointer-events:none;will-change:transform}
+.blob{position:fixed;border-radius:50%;opacity:.5;pointer-events:none}
+.go .blob{animation:float 14s ease-in-out infinite;will-change:transform}
 .b1{width:340px;height:340px;background:radial-gradient(circle,var(--op),transparent 68%);top:-60px;right:-60px}
 .b2{width:320px;height:320px;background:radial-gradient(circle,var(--eq),transparent 68%);bottom:-60px;left:-60px;animation-delay:-6s}
 @keyframes float{50%{transform:translate(30px,40px) scale(1.15)}}
@@ -288,6 +290,7 @@ function renderSet(){var sb=$("sbody");sb.innerHTML="";
   var r=row("المظهر");[["auto","تلقائي"],["light","فاتح"],["dark","داكن"],["black","أسود"]].forEach(function(m){r.appendChild(chip(m[1],S.t===m[0],function(){S.t=m[0];save()}))});
   r=row("اللون");PAL.forEach(function(p,i){var b=document.createElement("button");b.className="sw"+(S.c===i?" on":"");b.style.background="linear-gradient(135deg,"+p[0]+","+p[1]+")";b.onclick=function(){S.c=i;save()};r.appendChild(b)});
   r=row("شكل الأزرار");["حادة","عادية","دائرية"].forEach(function(l,i){r.appendChild(chip(l,S.r===i,function(){S.r=i;save()}))});
+  var vp=document.createElement("p");vp.className="ci";vp.textContent="الإصدار 7";sb.appendChild(vp);
   r=row("الاهتزاز عند اللمس");[["مفعّل",1],["متوقف",0]].forEach(function(o){r.appendChild(chip(o[0],S.h===o[1],function(){S.h=o[1];save()}))});
 }
 $("sx").onclick=function(){$("set").classList.remove("open")};
@@ -333,7 +336,7 @@ function fetchFX(){
 }
 function mkChip(l,on,fn){var b=document.createElement("button");b.className="chip"+(on?" on":"");b.textContent=l;b.onclick=fn;return b}
 function cvRun(){
-  var v=parseFloat(($("ca").value||"").replace(",","."));
+  var v=parseFloat(($("ca").value||"").replace(/[٠-٩]/g,function(d){return d.charCodeAt(0)-1632}).replace(/[۰-۹]/g,function(d){return d.charCodeAt(0)-1776}).replace(/[،٫,]/g,"."));
   if(isNaN(v)){$("cb").value="";return}
   try{var f=cvNames(),r=conv(v,cat==="الحرارة"?$("cs1").selectedIndex:$("cs1").value,cat==="الحرارة"?$("cs2").selectedIndex:$("cs2").value);
     $("cb").value=fmt(r)}catch(e){$("cb").value=""}
@@ -357,6 +360,7 @@ function renderConv(){
 $("vb").onclick=function(){renderConv();$("cv").classList.add("open");if(cat==="العملات")fetchFX()};
 $("cx").onclick=function(){$("cv").classList.remove("open")};
 apply();renderSet();renderHist();show();
+requestAnimationFrame(function(){setTimeout(function(){document.body.classList.add("go")},300)});
 })();
 </script>
 <script>
