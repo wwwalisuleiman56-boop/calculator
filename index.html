@@ -25,19 +25,19 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0}
 html,body{height:100%}
 body{background:linear-gradient(160deg,var(--bg1),var(--bg2));color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;overflow:hidden;user-select:none;position:relative}
-.blob{position:fixed;border-radius:50%;filter:blur(60px);opacity:.45;animation:float 14s ease-in-out infinite;pointer-events:none}
-.b1{width:260px;height:260px;background:#6c5ce7;top:-60px;right:-60px}
-.b2{width:240px;height:240px;background:#00cfa6;bottom:-60px;left:-60px;animation-delay:-6s}
+.blob{position:fixed;border-radius:50%;opacity:.5;animation:float 14s ease-in-out infinite;pointer-events:none;will-change:transform}
+.b1{width:340px;height:340px;background:radial-gradient(circle,var(--op),transparent 68%);top:-60px;right:-60px}
+.b2{width:320px;height:320px;background:radial-gradient(circle,var(--eq),transparent 68%);bottom:-60px;left:-60px;animation-delay:-6s}
 @keyframes float{50%{transform:translate(30px,40px) scale(1.15)}}
-.app{position:relative;height:100%;max-width:480px;margin:0 auto;display:flex;flex-direction:column;padding:10px 12px 12px;direction:ltr;animation:in .7s ease both;overflow-y:auto}
+.app{position:relative;height:100%;max-width:480px;margin:0 auto;display:flex;flex-direction:column;padding:10px 12px 12px;direction:ltr;overflow-y:auto}
 @keyframes in{from{opacity:0;transform:translateY(18px)}}
 .top{flex-shrink:0;display:flex;justify-content:space-between;align-items:center;direction:rtl;padding:2px 4px 8px}
 .brand{font-weight:800;font-size:18px}.brand span{color:var(--op)}
 .tools{display:flex;gap:7px}
-.ic{min-width:40px;height:38px;padding:0 10px;border-radius:13px;border:0;background:var(--panel);color:var(--text);font-size:15px;font-weight:700;backdrop-filter:blur(10px);box-shadow:var(--shadow);cursor:pointer;transition:transform .2s,background .2s}
+.ic{min-width:40px;height:38px;padding:0 10px;border-radius:13px;border:0;background:var(--panel);color:var(--text);font-size:15px;font-weight:700;box-shadow:var(--shadow);cursor:pointer;transition:transform .2s,background .2s}
 .ic:active{transform:scale(.88)}
 .ic.on{background:var(--op);color:#fff}
-.screen{flex:1;min-height:96px;background:var(--panel);backdrop-filter:blur(14px);border-radius:26px;padding:14px 20px;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-end;box-shadow:var(--shadow);overflow:hidden;margin-bottom:10px;border:1px solid rgba(255,255,255,.12)}
+.screen{flex:1;min-height:96px;background:var(--panel);border-radius:26px;padding:14px 20px;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-end;box-shadow:var(--shadow);overflow:hidden;margin-bottom:10px;border:1px solid rgba(255,255,255,.12)}
 .expr{font-size:22px;color:var(--sub);min-height:30px;word-break:break-all;text-align:right}
 .res{font-size:52px;font-weight:700;min-height:62px;line-height:1.2;white-space:nowrap;transition:font-size .2s}
 .pop{animation:pop .35s cubic-bezier(.2,1.6,.4,1)}
@@ -47,8 +47,8 @@ body{background:linear-gradient(160deg,var(--bg1),var(--bg2));color:var(--text);
 .sci{flex-shrink:0;display:grid;grid-template-columns:repeat(5,1fr);gap:7px;max-height:0;opacity:0;overflow:hidden;transition:max-height .45s ease,opacity .3s,margin .3s}
 .sci.open{max-height:260px;opacity:1;margin-bottom:9px}
 .pad{flex-shrink:0;display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
-.k{position:relative;overflow:hidden;border:0;color:var(--key-t);background:var(--key);font-weight:600;box-shadow:var(--shadow);cursor:pointer;transition:transform .12s;animation:in .5s ease both}
-.pad .k{height:min(10.5vh,70px);min-height:48px;border-radius:20px;font-size:25px}
+.k{position:relative;overflow:hidden;border:0;color:var(--key-t);background:var(--key);font-weight:600;box-shadow:var(--shadow);cursor:pointer;transition:transform .12s}
+.pad .k{height:min(10.5vh,70px);min-height:48px;border-radius:var(--r,20px);font-size:25px}
 .sci .k{height:42px;border-radius:14px;font-size:15px;background:var(--sc);color:var(--sc-t)}
 .sci .k.t{background:var(--op);color:#fff}
 .k:active{transform:scale(.9)}
@@ -65,6 +65,19 @@ body{background:linear-gradient(160deg,var(--bg1),var(--bg2));color:var(--text);
 .item{padding:12px 6px;border-bottom:1px solid rgba(128,128,160,.2);direction:ltr;text-align:right;cursor:pointer;animation:in .3s ease both}
 .item small{display:block;color:var(--sub);font-size:15px}.item b{font-size:22px}
 .empty{text-align:center;color:var(--sub);margin-top:40px}
+:root[data-theme="black"]{--bg1:#000;--bg2:#06060f;--panel:rgba(255,255,255,.07);--text:#f3f1ff;--sub:#9d98cc;--key:rgba(255,255,255,.09);--key-t:#f3f1ff;--fn:rgba(160,140,255,.2);--sc:rgba(0,207,166,.14);--shadow:0 6px 16px rgba(0,0,0,.6)}
+.hist h4{margin:16px 0 8px;font-size:15px;color:var(--sub)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:0;padding:10px 16px;border-radius:12px;background:var(--fn);color:var(--fn-t);font-size:15px;cursor:pointer}
+.chip.on{background:var(--op);color:#fff}
+.sw{width:40px;height:40px;border-radius:50%;border:3px solid transparent;cursor:pointer}
+.sw.on{border-color:var(--text)}
+.res{cursor:copy}
+.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:var(--op);color:#fff;padding:9px 18px;border-radius:14px;z-index:9;animation:in .3s ease both}
+.cvr{display:flex;gap:8px;margin:12px 0}
+.cvr input{flex:1;min-width:0;padding:12px;border-radius:12px;border:0;background:var(--fn);color:var(--text);font-size:22px;direction:ltr;outline:0}
+.cvr select{max-width:44%;padding:10px;border-radius:12px;border:0;background:var(--fn);color:var(--fn-t);font-size:15px}
+.ci{color:var(--sub);font-size:13px;margin-top:12px}
 </style>
 </head>
 <body>
@@ -75,14 +88,17 @@ body{background:linear-gradient(160deg,var(--bg1),var(--bg2));color:var(--text);
     <div class="tools">
       <button class="ic" id="mb">DEG</button>
       <button class="ic" id="sb">ƒx</button>
+      <button class="ic" id="vb">⇄</button>
       <button class="ic" id="hb">🕘</button>
-      <button class="ic" id="tb">🌓</button>
+      <button class="ic" id="tb">⚙️</button>
     </div>
   </div>
   <div class="screen"><div class="expr" id="expr"></div><div class="res" id="res">0</div></div>
   <div class="sci" id="sci"></div>
   <div class="pad" id="pad"></div>
 </div>
+<div class="hist" id="cv"><div class="hh"><span>محوّل الوحدات والعملات</span><button id="cx">إغلاق</button></div><div class="list" id="cbody"></div></div>
+<div class="hist" id="set"><div class="hh"><span>الإعدادات</span><button id="sx">إغلاق</button></div><div class="list" id="sbody"></div></div>
 <div class="hist" id="hist">
   <div class="hh"><span>السجل</span><div><button id="hc">مسح</button> <button id="hx">إغلاق</button></div></div>
   <div class="list" id="list"></div>
@@ -198,13 +214,13 @@ function attach(b,fn){
     var r=b.getBoundingClientRect(),s=document.createElement("span"),d=Math.max(r.width,r.height)/3;
     s.className="rip";s.style.cssText="width:"+d+"px;height:"+d+"px;left:"+(e.clientX-r.left-d/2)+"px;top:"+(e.clientY-r.top-d/2)+"px";
     b.appendChild(s);setTimeout(function(){s.remove()},600);
-    if(navigator.vibrate)try{navigator.vibrate(8)}catch(x){}
+    if(S.h&&navigator.vibrate)try{navigator.vibrate(8)}catch(x){}
     fn();
   });
 }
 var main=[["C","fn"],["±","fn"],["%","fn"],["÷","op"],["7"],["8"],["9"],["×","op"],["4"],["5"],["6"],["−","op"],["1"],["2"],["3"],["+","op"],["⌫","fn"],["0"],["."],["=","eq"]];
 main.forEach(function(a,i){
-  var b=document.createElement("button");b.className="k "+(a[1]||"");b.textContent=a[0];b.style.animationDelay=(i*22)+"ms";
+  var b=document.createElement("button");b.className="k "+(a[1]||"");b.textContent=a[0];
   attach(b,function(){press(a[0])});$("pad").appendChild(b);
 });
 // [الاسم, الإدخال, الاسم بعد 2nd, الإدخال بعد 2nd]
@@ -212,13 +228,15 @@ var sci=[
  ["2nd"],["π","π"],["e","e"],["(","("],[")",")"],
  ["sin","sin(","sin⁻¹","sin⁻¹("],["cos","cos(","cos⁻¹","cos⁻¹("],["tan","tan(","tan⁻¹","tan⁻¹("],["x²","^2","x³","^3"],["√","√(","∛","∛("],
  ["ln","ln(","eˣ","e^("],["log","log(","10ˣ","10^("],["xʸ","^"],["n!","!"],["1/x","^(−1)"],
- ["sinh","sinh("],["cosh","cosh("],["tanh","tanh("],["abs","abs("],["Ans","Ans"]
+ ["sinh","sinh("],["cosh","cosh("],["tanh","tanh("],["abs","abs("],["Ans","Ans"],
+ ["MC"],["M+"],["M−"],["MR"],["Rand"]
 ];
 var skeys=[];
 sci.forEach(function(a,i){
   var b=document.createElement("button");b.className="k";b.textContent=a[0];
   if(a[0]==="2nd")attach(b,function(){second=!second;b.classList.toggle("t",second);
     skeys.forEach(function(s){if(s.a[2]){s.b.textContent=second?s.a[2]:s.a[0]}})});
+  else if(/^(MC|M\+|M−|MR|Rand)$/.test(a[0]))attach(b,function(){memo(a[0])});
   else attach(b,function(){ins(second&&a[3]?a[3]:a[1])});
   $("sci").appendChild(b);skeys.push({b:b,a:a});
 });
@@ -229,7 +247,7 @@ $("mb").onclick=function(){mode=mode==="DEG"?"RAD":"DEG";this.textContent=mode;s
 $("hb").onclick=function(){$("hist").classList.add("open")};
 $("hx").onclick=function(){$("hist").classList.remove("open")};
 $("hc").onclick=function(){hist=[];store("najm_h","[]");renderHist()};
-$("tb").onclick=function(){
+$("tb").onclick=function(){$("set").classList.add("open");return;
   var r=document.documentElement,d=r.getAttribute("data-theme")==="dark"||(!r.getAttribute("data-theme")&&matchMedia("(prefers-color-scheme:dark)").matches);
   var n=d?"light":"dark";r.setAttribute("data-theme",n);store("najm_t",n);
 };
@@ -257,7 +275,88 @@ var th=store("najm_t");if(th)document.documentElement.setAttribute("data-theme",
 if(store("najm_m")==="RAD"){mode="RAD";$("mb").textContent="RAD"}
 if(store("najm_s")==="1"){$("sci").classList.add("open");$("sb").classList.add("on")}
 try{hist=JSON.parse(store("najm_h")||"[]")}catch(e){hist=[]}
-renderHist();show();
+var S={t:"auto",c:0,r:1,h:1},mem=0;
+var PAL=[["#6c5ce7","#00b894"],["#0984e3","#00cec9"],["#e84393","#f59e0b"],["#10b981","#3b82f6"],["#f97316","#ef4444"],["#8b5cf6","#ec4899"]],RD=["10px","20px","34px"];
+try{S=Object.assign(S,JSON.parse(store("najm_s2")||"{}"))}catch(e){}
+function apply(){var r=document.documentElement,P=PAL[S.c]||PAL[0],st=r.style;
+  st.setProperty("--op",P[0]);st.setProperty("--eq",P[1]);st.setProperty("--fn-t",P[0]);st.setProperty("--sc-t",P[1]);st.setProperty("--r",RD[S.r]);
+  if(S.t==="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",S.t)}
+function save(){store("najm_s2",JSON.stringify(S));apply();renderSet()}
+function renderSet(){var sb=$("sbody");sb.innerHTML="";
+  function row(t){var d=document.createElement("div");d.innerHTML="<h4></h4><div class=chips></div>";d.firstChild.textContent=t;sb.appendChild(d);return d.lastChild}
+  function chip(l,on,fn){var b=document.createElement("button");b.className="chip"+(on?" on":"");b.textContent=l;b.onclick=fn;return b}
+  var r=row("المظهر");[["auto","تلقائي"],["light","فاتح"],["dark","داكن"],["black","أسود"]].forEach(function(m){r.appendChild(chip(m[1],S.t===m[0],function(){S.t=m[0];save()}))});
+  r=row("اللون");PAL.forEach(function(p,i){var b=document.createElement("button");b.className="sw"+(S.c===i?" on":"");b.style.background="linear-gradient(135deg,"+p[0]+","+p[1]+")";b.onclick=function(){S.c=i;save()};r.appendChild(b)});
+  r=row("شكل الأزرار");["حادة","عادية","دائرية"].forEach(function(l,i){r.appendChild(chip(l,S.r===i,function(){S.r=i;save()}))});
+  r=row("الاهتزاز عند اللمس");[["مفعّل",1],["متوقف",0]].forEach(function(o){r.appendChild(chip(o[0],S.h===o[1],function(){S.h=o[1];save()}))});
+}
+$("sx").onclick=function(){$("set").classList.remove("open")};
+function toast(t){var d=document.createElement("div");d.className="toast";d.textContent=t;document.body.appendChild(d);setTimeout(function(){d.remove()},1400)}
+resEl.addEventListener("click",function(){var t=resEl.textContent;if(t==="خطأ"||t==="0")return;
+  try{navigator.clipboard.writeText(t.replace("−","-")).then(function(){toast("تم نسخ النتيجة")})}catch(e){}});
+function memo(k){
+  if(k==="Rand"){ins(String(+Math.random().toFixed(6)));return}
+  var v=parseFloat(String(last).replace("−","-"))||0;
+  if(k==="M+")mem+=v;else if(k==="M−")mem-=v;else if(k==="MC")mem=0;
+  else if(k==="MR"){try{ins(fmt(mem))}catch(e){}}
+  skeys.forEach(function(x){if(x.a[0]==="MC")x.b.classList.toggle("t",mem!==0)});
+  if(k!=="MR")toast(k==="MC"?"تم مسح الذاكرة":"الذاكرة: "+fmt(mem));
+}
+
+var CV={
+"الطول":{"متر":1,"كيلومتر":1000,"سنتيمتر":.01,"ملم":.001,"ميل":1609.344,"ياردة":.9144,"قدم":.3048,"إنش":.0254},
+"الوزن":{"كيلوغرام":1,"غرام":.001,"ملغ":1e-6,"طن":1000,"رطل":.45359237,"أونصة":.028349523},
+"الحرارة":null,
+"المساحة":{"متر²":1,"كيلومتر²":1e6,"هكتار":1e4,"دونم":1000,"فدان":4046.8564,"قدم²":.09290304,"ميل²":2589988.11},
+"الحجم":{"لتر":1,"مل":.001,"متر³":1000,"غالون (أمريكي)":3.785411784,"كوب (أمريكي)":.2365882365},
+"السرعة":{"م/ث":1,"كم/س":.2777778,"ميل/س":.44704,"عقدة":.5144444},
+"الوقت":{"ثانية":1,"دقيقة":60,"ساعة":3600,"يوم":86400,"أسبوع":604800,"سنة":31557600},
+"البيانات":{"بايت":1,"بت":.125,"KB":1024,"MB":1048576,"GB":1073741824,"TB":1099511627776}
+};
+var TEMP=["مئوية °C","فهرنهايت °F","كلفن K"];
+var CUR=["USD","EUR","GBP","SAR","AED","EGP","JOD","KWD","QAR","TRY","IQD","LBP","SYP","JPY","CNY","INR","CAD","AUD","CHF"];
+var FB={USD:1,EUR:.92,GBP:.79,SAR:3.75,AED:3.6725,EGP:48,JOD:.709,KWD:.307,QAR:3.64,TRY:34,IQD:1310,LBP:89500,SYP:13000,JPY:150,CNY:7.2,INR:84,CAD:1.38,AUD:1.52,CHF:.88};
+var rates=FB,rinfo="أسعار تقريبية (لم تُحدَّث بعد). تتحدّث تلقائيًا عند توفر الإنترنت.",cat="الطول";
+try{var sv=JSON.parse(store("najm_fx")||"null");if(sv&&sv.r){rates=Object.assign({},FB,sv.r);rinfo="آخر تحديث للأسعار: "+sv.d}}catch(e){}
+function cvNames(){return cat==="العملات"?CUR:cat==="الحرارة"?TEMP:Object.keys(CV[cat])}
+function conv(v,f,t){
+  if(cat==="الحرارة"){var c=f===0?v:f===1?(v-32)*5/9:v-273.15;return t===0?c:t===1?c*9/5+32:c+273.15}
+  if(cat==="العملات")return v/rates[f]*rates[t];
+  return v*CV[cat][f]/CV[cat][t];
+}
+function fetchFX(){
+  var ac=new AbortController();setTimeout(function(){ac.abort()},6000);
+  fetch("https://open.er-api.com/v6/latest/USD",{signal:ac.signal}).then(function(r){return r.json()}).then(function(d){
+    if(d&&d.rates){rates=Object.assign({},FB,d.rates);var dt=(d.time_last_update_utc||"").slice(5,16);rinfo="تم تحديث الأسعار: "+dt;
+      store("najm_fx",JSON.stringify({r:d.rates,d:dt}));if(cat==="العملات"&&$("ca")){$("cinfo").textContent=rinfo;cvRun()}}
+  }).catch(function(){});
+}
+function mkChip(l,on,fn){var b=document.createElement("button");b.className="chip"+(on?" on":"");b.textContent=l;b.onclick=fn;return b}
+function cvRun(){
+  var v=parseFloat(($("ca").value||"").replace(",","."));
+  if(isNaN(v)){$("cb").value="";return}
+  try{var f=cvNames(),r=conv(v,cat==="الحرارة"?$("cs1").selectedIndex:$("cs1").value,cat==="الحرارة"?$("cs2").selectedIndex:$("cs2").value);
+    $("cb").value=fmt(r)}catch(e){$("cb").value=""}
+}
+function renderConv(){
+  var c=$("cbody");c.innerHTML="";
+  var cr=document.createElement("div");cr.className="chips";
+  Object.keys(CV).concat(["العملات"]).forEach(function(k){cr.appendChild(mkChip(k,cat===k,function(){cat=k;renderConv();if(k==="العملات")fetchFX()}))});
+  c.appendChild(cr);
+  var w=document.createElement("div");
+  w.innerHTML='<div class="cvr"><input id="ca" inputmode="decimal" value="1"><select id="cs1"></select></div><button class="chip" id="csw">⇅ تبديل</button><div class="cvr"><input id="cb" readonly><select id="cs2"></select></div><p class="ci" id="cinfo"></p>';
+  c.appendChild(w);
+  var n=cvNames();
+  [$("cs1"),$("cs2")].forEach(function(sel,j){n.forEach(function(x){var o=document.createElement("option");o.textContent=x;o.value=x;sel.appendChild(o)});
+    sel.selectedIndex=cat==="العملات"?(j?3:0):Math.min(j,n.length-1);sel.onchange=cvRun});
+  $("ca").oninput=cvRun;
+  $("csw").onclick=function(){var a=$("cs1").selectedIndex;$("cs1").selectedIndex=$("cs2").selectedIndex;$("cs2").selectedIndex=a;cvRun()};
+  $("cinfo").textContent=cat==="العملات"?rinfo:"";
+  cvRun();
+}
+$("vb").onclick=function(){renderConv();$("cv").classList.add("open");if(cat==="العملات")fetchFX()};
+$("cx").onclick=function(){$("cv").classList.remove("open")};
+apply();renderSet();renderHist();show();
 })();
 </script>
 <script>
