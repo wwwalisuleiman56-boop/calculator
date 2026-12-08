@@ -167,7 +167,7 @@ function calc(s){
 }
 function fmt(n){
   if(!isFinite(n))throw 1;
-  var s=String(parseFloat(n.toPrecision(12)));
+  var s=String(parseFloat(n.toPrecision(15)));
   return s.replace("-","−");
 }
 function toEx(r){return r.replace(/e\+?(−?-?\d+)/,function(m,x){return "×10^("+x.replace("-","−")+")"})}
@@ -177,10 +177,11 @@ function show(){
   exprEl.textContent=grp(justEq?top:ex);
   var live="0";
   if(ex){try{live=fmt(calc(ex));last=live}catch(e){live=last}}else last="0";
-  live=grp(live);resEl.textContent=live;
+  live=rfmt(live);resEl.textContent=live;
   var L=live.length;resEl.style.fontSize=(L>14?28:L>11?36:L>8?44:52)+"px";
 }
 function grp(t){return String(t).replace(/\d+(\.\d*)?/g,function(m){var q=m.split(".");q[0]=q[0].replace(/\B(?=(\d{3})+(?!\d))/g,",");return q.join(".")})}
+function rfmt(t){return grp(t).replace(/e([+-]?)(\d+)/,function(m,sg,d){return "×10^"+(sg==="-"?"−":"")+d})}
 function bump(el,c){el.classList.remove(c);void el.offsetWidth;el.classList.add(c)}
 
 /* ===== الإدخال ===== */
@@ -193,7 +194,7 @@ function press(k){
     if(!ex)return;
     try{var r=fmt(calc(ex));
       hist.unshift({e:ex,r:r});hist=hist.slice(0,60);store("najm_h",JSON.stringify(hist));
-      top=ex+" =";ans=r;ex=toEx(r);justEq=true;exprEl.textContent=grp(top);resEl.textContent=grp(r);bump(resEl,"pop");renderHist();return}
+      top=ex+" =";ans=r;ex=toEx(r);justEq=true;exprEl.textContent=grp(top);resEl.textContent=rfmt(r);bump(resEl,"pop");renderHist();return}
     catch(e){bump(resEl,"shake");resEl.textContent="خطأ";setTimeout(show,800);return}
   }
   else if(k==="±"){
@@ -211,6 +212,7 @@ function press(k){
     if(justEq){ex="";justEq=false}
     if(k==="."){var cur=ex.match(/[\d.]*$/)[0];if(cur.indexOf(".")>-1)return;if(!/\d$/.test(ex))ex+="0"}
     else if(/(^|[^\d.])0$/.test(ex))ex=ex.slice(0,-1);
+    if(k!=="."&&ex.match(/[\d.]*$/)[0].replace(".","").length>=15)return;
     if(ex.length>60)return;
     ex+=k;
   }
@@ -274,7 +276,7 @@ function renderHist(){
   if(!hist.length){l.innerHTML='<div class="empty">لا توجد عمليات بعد</div>';return}
   hist.forEach(function(h,i){
     var d=document.createElement("div");d.className="item";d.style.animationDelay=(i*25)+"ms";
-    d.innerHTML="<small></small><b></b>";d.children[0].textContent=grp(h.e)+" =";d.children[1].textContent=grp(h.r);
+    d.innerHTML="<small></small><b></b>";d.children[0].textContent=grp(h.e)+" =";d.children[1].textContent=rfmt(h.r);
     d.onclick=function(){ex=toEx(h.r);ans=h.r;justEq=false;show();$("hist").classList.remove("open")};
     l.appendChild(d);
   });
@@ -355,7 +357,7 @@ function cvRun(){
   var v=parseFloat(($("ca").value||"").replace(/[٠-٩]/g,function(d){return d.charCodeAt(0)-1632}).replace(/[۰-۹]/g,function(d){return d.charCodeAt(0)-1776}).replace(/,/g,"").replace(/[،٫]/g,"."));
   if(isNaN(v)){$("cb").value="";return}
   try{var f=cvNames(),r=conv(v,cat==="الحرارة"?$("cs1").selectedIndex:$("cs1").value,cat==="الحرارة"?$("cs2").selectedIndex:$("cs2").value);
-    $("cb").value=grp(fmt(r))}catch(e){$("cb").value=""}
+    $("cb").value=rfmt(fmt(r))}catch(e){$("cb").value=""}
 }
 function renderConv(){
   var c=$("cbody");c.innerHTML="";
