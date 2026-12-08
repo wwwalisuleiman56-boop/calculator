@@ -8,6 +8,10 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <script>try{var _t=JSON.parse(localStorage.getItem("najm_s2")||"{}");if(_t.t&&_t.t!=="auto")document.documentElement.setAttribute("data-theme",_t.t)}catch(e){}</script>
+<script>(function(){var d=document.documentElement,s=false;try{s=matchMedia("(display-mode: standalone)").matches||matchMedia("(display-mode: fullscreen)").matches||matchMedia("(display-mode: minimal-ui)").matches||navigator.standalone===true}catch(e){}
+if(!s)d.classList.add("pre");
+addEventListener("beforeinstallprompt",function(e){e.preventDefault();window._dp=e});
+addEventListener("appinstalled",function(){window._ins=1;if(window._onins)window._onins()})})();</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -80,9 +84,20 @@ input,select{-webkit-user-select:text;user-select:text}
 .cvr input{flex:1;min-width:0;padding:12px;border-radius:12px;border:0;background:var(--fn);color:var(--text);font-size:22px;direction:ltr;outline:0}
 .cvr select{max-width:44%;padding:10px;border-radius:12px;border:0;background:var(--fn);color:var(--fn-t);font-size:15px}
 .ci{color:var(--sub);font-size:13px;margin-top:12px}
+.inst{display:none;position:fixed;inset:0;z-index:50;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:28px 24px;text-align:center;background:linear-gradient(160deg,var(--bg1),var(--bg2));color:var(--text);direction:rtl}
+.pre .inst{display:flex}
+.inst img{width:104px;height:104px;border-radius:26px;box-shadow:var(--shadow)}
+.inst h1{font-size:28px}
+.inst p{color:var(--sub);font-size:16px;max-width:320px;line-height:1.6}
+.ibtn{border:0;border-radius:20px;background:linear-gradient(135deg,var(--op),var(--eq));color:#fff;font-size:22px;font-weight:700;padding:16px 44px;box-shadow:var(--shadow);cursor:pointer;transition:transform .15s}
+.ibtn:active{transform:scale(.95)}
+.istep{display:none;background:var(--panel);border-radius:18px;padding:14px 18px;font-size:16px;line-height:1.9;max-width:340px}
+.istep.show{display:block}
+.iskip{background:none;border:0;color:var(--sub);font-size:14px;text-decoration:underline;margin-top:8px;cursor:pointer}
 </style>
 </head>
 <body>
+<div class="inst" id="inst"><img src="icon-192.png" alt=""><h1>حاسبة نَجم</h1><p>حاسبة علمية كاملة مع محوّل وحدات وعملات، تعمل بدون إنترنت.</p><button class="ibtn" id="ibtn">تثبيت التطبيق</button><div class="istep" id="istep"></div><button class="iskip" id="iskip">فتح بدون تثبيت</button></div>
 <div class="app">
   <div class="top">
     <div class="brand">حاسبة <span>نَجم</span></div>
@@ -366,6 +381,19 @@ function renderConv(){
 }
 $("vb").onclick=function(){renderConv();$("cv").classList.add("open");if(cat==="العملات")fetchFX()};
 $("cx").onclick=function(){$("cv").classList.remove("open")};
+var ibtn=$("ibtn"),ist=$("istep"),ua=navigator.userAgent;
+var iOS=/iphone|ipad|ipod/i.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+var inApp=/FBAN|FBAV|Instagram|Line\/|MicroMessenger|Snapchat|TikTok/i.test(ua);
+function steps(h){ist.innerHTML=h;ist.classList.add("show")}
+function done(){ist.innerHTML="تم التثبيت ✅<br>افتح التطبيق من شاشتك الرئيسية";ist.classList.add("show");ibtn.style.display="none";$("iskip").style.display="none"}
+ibtn.onclick=function(){
+  if(window._dp){var d=window._dp;window._dp=null;d.prompt();d.userChoice.then(function(c){if(c.outcome==="accepted")done()})}
+  else if(iOS)steps("1) اضغط زر المشاركة ⬆️ أسفل الشاشة<br>2) اختر «إضافة إلى الشاشة الرئيسية»<br>3) اضغط «إضافة»");
+  else if(inApp)steps("افتح هذا الرابط في متصفح <b>Chrome</b> (⋮ ثم «فتح في المتصفح»)، ثم اضغط تثبيت التطبيق");
+  else steps("اضغط ⋮ أعلى المتصفح، ثم «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية»");
+};
+window._onins=done;if(window._ins)done();
+$("iskip").onclick=function(){document.documentElement.classList.remove("pre")};
 apply();show();
 setTimeout(function(){renderSet();renderHist()},400);
 })();
