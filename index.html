@@ -43,7 +43,7 @@ body{background:radial-gradient(circle at 100% 0%,color-mix(in srgb,var(--op) 42
 .ic:active{transform:scale(.88)}
 .ic.on{background:var(--op);color:#fff}
 .screen{flex:1;min-height:96px;background:var(--panel);border-radius:26px;padding:14px 20px;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-end;box-shadow:var(--shadow);overflow:hidden;margin-bottom:10px;border:1px solid rgba(255,255,255,.12)}
-.expr{font-size:22px;color:var(--sub);min-height:30px;word-break:break-all;text-align:right}
+.expr{font-size:22px;color:var(--sub);min-height:30px;word-break:normal;overflow-wrap:anywhere;text-align:right}
 .res{font-size:52px;font-weight:700;min-height:62px;line-height:1.2;white-space:nowrap;transition:font-size .2s}
 .pop{animation:pop .35s cubic-bezier(.2,1.6,.4,1)}
 @keyframes pop{from{transform:scale(.8);opacity:.3}}
@@ -174,7 +174,7 @@ function toEx(r){return r.replace(/e\+?(−?-?\d+)/,function(m,x){return "×10^(
 
 /* ===== العرض ===== */
 function show(){
-  exprEl.textContent=grp(justEq?top:ex);
+  var et=grp(justEq?top:ex);exprEl.textContent=brk(et);exprEl.style.fontSize=(et.length>42?16:et.length>28?19:22)+"px";
   var live="0";
   if(ex){try{live=fmt(calc(ex));last=live}catch(e){live=last}}else last="0";
   live=rfmt(live);resEl.textContent=live;
@@ -182,6 +182,7 @@ function show(){
 }
 function grp(t){return String(t).replace(/\d+(\.\d*)?/g,function(m){var q=m.split(".");q[0]=q[0].replace(/\B(?=(\d{3})+(?!\d))/g,",");return q.join(".")})}
 function rfmt(t){return grp(t).replace(/e([+-]?)(\d+)/,function(m,sg,d){return "×10^"+(sg==="-"?"−":"")+d})}
+function brk(t){return t.replace(/([+−×÷^])/g,"$1\u200b")}
 function bump(el,c){el.classList.remove(c);void el.offsetWidth;el.classList.add(c)}
 
 /* ===== الإدخال ===== */
@@ -194,7 +195,7 @@ function press(k){
     if(!ex)return;
     try{var r=fmt(calc(ex));
       hist.unshift({e:ex,r:r});hist=hist.slice(0,60);store("najm_h",JSON.stringify(hist));
-      top=ex+" =";ans=r;ex=toEx(r);justEq=true;exprEl.textContent=grp(top);resEl.textContent=rfmt(r);bump(resEl,"pop");renderHist();return}
+      top=ex+" =";ans=r;ex=toEx(r);justEq=true;exprEl.textContent=brk(grp(top));resEl.textContent=rfmt(r);bump(resEl,"pop");renderHist();return}
     catch(e){bump(resEl,"shake");resEl.textContent="خطأ";setTimeout(show,800);return}
   }
   else if(k==="±"){
@@ -276,7 +277,7 @@ function renderHist(){
   if(!hist.length){l.innerHTML='<div class="empty">لا توجد عمليات بعد</div>';return}
   hist.forEach(function(h,i){
     var d=document.createElement("div");d.className="item";d.style.animationDelay=(i*25)+"ms";
-    d.innerHTML="<small></small><b></b>";d.children[0].textContent=grp(h.e)+" =";d.children[1].textContent=rfmt(h.r);
+    d.innerHTML="<small></small><b></b>";d.children[0].textContent=brk(grp(h.e))+" =";d.children[1].textContent=rfmt(h.r);
     d.onclick=function(){ex=toEx(h.r);ans=h.r;justEq=false;show();$("hist").classList.remove("open")};
     l.appendChild(d);
   });
