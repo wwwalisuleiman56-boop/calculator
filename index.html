@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#1b1640">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<script>try{var _t=JSON.parse(localStorage.getItem("najm_s2")||"{}");if(_t.t&&_t.t!=="auto")document.documentElement.setAttribute("data-theme",_t.t)}catch(e){}</script>
+<script>try{var _t=JSON.parse(localStorage.getItem("najm_s2")||"{}");if(_t.t&&_t.t!=="auto")document.documentElement.setAttribute("data-theme",_t.t);if(_t.l==="en"){document.documentElement.lang="en";document.documentElement.dir="ltr"}}catch(e){}</script>
 <script>(function(){var d=document.documentElement,s=false;try{s=matchMedia("(display-mode: standalone)").matches||matchMedia("(display-mode: fullscreen)").matches||matchMedia("(display-mode: minimal-ui)").matches||navigator.standalone===true}catch(e){}
 if(!s)d.classList.add("pre");
 addEventListener("beforeinstallprompt",function(e){e.preventDefault();window._dp=e});
@@ -123,6 +123,7 @@ input,select{-webkit-user-select:text;user-select:text}
 .app .pad .k,.app.sc .pad .k{height:auto;min-height:34px;font-size:20px}
 .app .sci .k,.app.sc .sci .k{height:30px;font-size:13px}
 #sb{display:none}}
+html[dir=ltr] .hist,html[dir=ltr] .top,html[dir=ltr] .inst{direction:ltr}
 </style>
 </head>
 <body>
@@ -332,8 +333,8 @@ var th=store("najm_t");if(th)document.documentElement.setAttribute("data-theme",
 if(store("najm_m")==="RAD"){mode="RAD";$("mb").textContent="RAD"}
 if(store("najm_s")==="1"){$("sci").classList.add("open");document.querySelector(".app").classList.add("sc");$("sb").classList.add("on")}
 try{hist=JSON.parse(store("najm_h")||"[]")}catch(e){hist=[]}
-var VER=15;
-var S={t:"auto",c:0,r:1,h:1,w:1,n:0,s:0},mem=0;
+var VER=16;
+var S={t:"auto",c:0,r:1,h:1,w:1,n:0,s:0,l:"ar"},mem=0;
 var PAL=[["#6c5ce7","#00b894"],["#0984e3","#00cec9"],["#e84393","#f59e0b"],["#10b981","#3b82f6"],["#f97316","#ef4444"],["#8b5cf6","#ec4899"],["#0ea5e9","#22d3ee"],["#d4a017","#f97316"],["#dc2626","#fb7185"],["#14b8a6","#84cc16"],["#d4a017","#0f766e"],["#e11d74","#f59e0b"]],RD=["10px","20px","34px"];
 var sv0={};try{sv0=JSON.parse(store("najm_s2")||"{}");S=Object.assign(S,sv0)}catch(e){}
 if(sv0.w===undefined&&((navigator.deviceMemory&&navigator.deviceMemory<=3)||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=4)))S.w=0;
@@ -344,7 +345,8 @@ function save(){store("najm_s2",JSON.stringify(S));apply();renderSet()}
 function renderSet(){var sb=$("sbody");sb.innerHTML="";
   function row(t){var d=document.createElement("div");d.innerHTML="<h4></h4><div class=chips></div>";d.firstChild.textContent=t;sb.appendChild(d);return d.lastChild}
   function chip(l,on,fn){var b=document.createElement("button");b.className="chip"+(on?" on":"");b.textContent=l;b.onclick=fn;return b}
-  var r=row("المظهر");[["auto","تلقائي"],["light","فاتح"],["dark","داكن"],["black","أسود"],["ice","جليدي"]].forEach(function(m){r.appendChild(chip(m[1],S.t===m[0],function(){S.t=m[0];save()}))});
+  var r=row("اللغة / Language");[["العربية","ar"],["English","en"]].forEach(function(o){r.appendChild(chip(o[0],S.l===o[1],function(){S.l=o[1];setLang(o[1]);save()}))});
+  r=row("المظهر");[["auto","تلقائي"],["light","فاتح"],["dark","داكن"],["black","أسود"],["ice","جليدي"]].forEach(function(m){r.appendChild(chip(m[1],S.t===m[0],function(){S.t=m[0];save()}))});
   r=row("اللون");PAL.forEach(function(p,i){var b=document.createElement("button");b.className="sw"+(S.c===i?" on":"");b.style.background="linear-gradient(135deg,"+p[0]+","+p[1]+")";b.onclick=function(){S.c=i;save()};r.appendChild(b)});
   r=row("شكل الأزرار");["حادة","عادية","دائرية"].forEach(function(l,i){r.appendChild(chip(l,S.r===i,function(){S.r=i;save()}))});
   r=row("ثيمات جاهزة");[["🌙 رمضان",{t:"dark",c:10,w:2}],["🎉 العيد",{t:"light",c:11,w:3}],["❄️ الشتاء",{t:"ice",c:6,w:1}],["الافتراضي",{t:"auto",c:0,w:1}]].forEach(function(o){r.appendChild(chip(o[0],false,function(){Object.assign(S,o[1]);snow();save()}))});
@@ -451,7 +453,7 @@ function tbmi(c){form(c,[["w","الوزن (كغ)","70"],["h","الطول (سم)"
 function tzak(c){form(c,[["a","المبلغ","10000"]],function(v){return ln("الزكاة (2.5%)",n2(v.a*.025))+'<p class="ci">تجب إذا بلغ المال النصاب وحال عليه الحول. تحقق من النصاب الحالي.</p>'})}
 function tdate(c){var iso=new Date().toISOString().slice(0,10);form(c,[["a","من تاريخ (أو تاريخ الميلاد)","",1],["b","إلى تاريخ",iso,1]],function(v){if(!v.a||!v.b)return'<p class="ci">اختر التاريخين.</p>';var A=new Date(v.a),B=new Date(v.b);if(A>B){var q=A;A=B;B=q}
   var days=Math.round((B-A)/864e5),y=B.getFullYear()-A.getFullYear(),m=B.getMonth()-A.getMonth(),d=B.getDate()-A.getDate();if(d<0){m--;d+=new Date(B.getFullYear(),B.getMonth(),0).getDate()}if(m<0){y--;m+=12}
-  var H=function(x){try{return new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura",{dateStyle:"long"}).format(x)}catch(e){return"—"}};
+  var H=function(x){try{return new Intl.DateTimeFormat(S.l==="en"?"en-US-u-ca-islamic-umalqura":"ar-SA-u-ca-islamic-umalqura",{dateStyle:"long"}).format(x)}catch(e){return"—"}};
   return ln("عدد الأيام",grp(days))+ln("الفرق",y+" سنة، "+m+" شهر، "+d+" يوم")+ln("الأسابيع",grp(Math.floor(days/7)))+ln("هجري (من)",H(A))+ln("هجري (إلى)",H(B))})}
 function ttape(c){var rows=[];c.innerHTML='<label class="fl">الرقم<input id="tp" inputmode="decimal"></label><div class="chips" style="margin-top:10px"><button class="chip on" id="tpa">＋ إضافة</button><button class="chip" id="tps">− طرح</button><button class="chip" id="tpc">مسح الكل</button></div><div class="fo" id="tpl"></div>';
   function draw(){var t=0,h="";rows.forEach(function(r){t+=r;h+=ln(r<0?"−":"＋",n2(Math.abs(r)))});$("tpl").innerHTML=h+'<div class="ln" style="font-size:20px"><span>المجموع</span><b>'+n2(t)+'</b></div>'}
@@ -464,6 +466,196 @@ function showHub(){$("ctt").textContent="الأدوات";$("cbk").style.display=
 $("cbk").onclick=showHub;
 $("vb").onclick=function(){showHub();$("cv").classList.add("open")};
 $("cx").onclick=function(){$("cv").classList.remove("open")};
+var EN={};`حاسبة=Najm
+نَجم=Calc
+حاسبة نَجم=Najm Calculator
+حاسبة علمية كاملة مع محوّل وحدات وعملات، تعمل بدون إنترنت.=A full scientific calculator with unit and currency converters. Works offline.
+تثبيت التطبيق=Install app
+فتح بدون تثبيت=Open without installing
+1) اضغط زر المشاركة ⬆️ أسفل الشاشة=1) Tap the Share button ⬆️ at the bottom
+2) اختر «إضافة إلى الشاشة الرئيسية»=2) Choose "Add to Home Screen"
+3) اضغط «إضافة»=3) Tap "Add"
+اضغط ⋮ أعلى المتصفح، ثم «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية»=Tap ⋮ at the top of the browser, then "Install app" or "Add to Home screen"
+افتح هذا الرابط في متصفح=Open this link in
+(⋮ ثم «فتح في المتصفح»)، ثم اضغط تثبيت التطبيق=(⋮ then "Open in browser"), then tap Install app
+تم التثبيت ✅=Installed ✅
+افتح التطبيق من شاشتك الرئيسية=Open the app from your home screen
+الإعدادات=Settings
+إغلاق=Close
+رجوع=Back
+المظهر=Theme
+تلقائي=Auto
+فاتح=Light
+داكن=Dark
+أسود=Black
+جليدي=Ice
+اللون=Color
+شكل الأزرار=Button shape
+حادة=Sharp
+عادية=Normal
+دائرية=Round
+ثيمات جاهزة=Presets
+🌙 رمضان=🌙 Ramadan
+🎉 العيد=🎉 Eid
+❄️ الشتاء=❄️ Winter
+الافتراضي=Default
+الأجواء=Ambiance
+بدون=None
+❄️ ثلج=❄️ Snow
+✨ نجوم=✨ Stars
+🎊 احتفال=🎊 Confetti
+الاهتزاز عند اللمس=Vibration on tap
+مفعّل=On
+متوقف=Off
+الأرقام=Digits
+غربية 123=Western 123
+هندية ١٢٣=Arabic ١٢٣
+صوت النقر=Click sound
+شارك التطبيق=Share the app
+📤 مشاركة الرابط=📤 Share link
+السجل=History
+مسح=Clear
+لا توجد عمليات بعد=No calculations yet
+الأدوات=Tools
+محوّل الوحدات والعملات=Unit & currency converter
+شريط الحساب=Adding tape
+تفقيط الأرقام=Number to words (Arabic)
+خصم وضريبة=Discount & tax
+تقسيم الفاتورة=Split the bill
+تواريخ وعمر=Dates & age
+قسط القرض=Loan payment
+مؤشر الكتلة BMI=BMI
+زكاة المال=Zakat
+الطول=Length
+الوزن=Weight
+الحرارة=Temperature
+المساحة=Area
+الحجم=Volume
+السرعة=Speed
+الوقت=Time
+البيانات=Data
+العملات=Currency
+⇅ تبديل=⇅ Swap
+متر=Meter
+كيلومتر=Kilometer
+سنتيمتر=Centimeter
+ملم=Millimeter
+ميل=Mile
+ياردة=Yard
+قدم=Foot
+إنش=Inch
+كيلوغرام=Kilogram
+غرام=Gram
+ملغ=Milligram
+طن=Ton
+رطل=Pound
+أونصة=Ounce
+مئوية °C=Celsius °C
+فهرنهايت °F=Fahrenheit °F
+كلفن K=Kelvin K
+متر²=m²
+كيلومتر²=km²
+هكتار=Hectare
+دونم=Dunam
+فدان=Acre (feddan)
+قدم²=ft²
+ميل²=mi²
+لتر=Liter
+مل=Milliliter
+متر³=m³
+غالون (أمريكي)=Gallon (US)
+كوب (أمريكي)=Cup (US)
+كوب (250 مل)=Cup (250 ml)
+ملعقة كبيرة=Tablespoon
+ملعقة صغيرة=Teaspoon
+م/ث=m/s
+كم/س=km/h
+ميل/س=mph
+عقدة=Knot
+ثانية=Second
+دقيقة=Minute
+ساعة=Hour
+يوم=Day
+أسبوع=Week
+سنة=Year
+بايت=Byte
+بت=Bit
+دولار أمريكي=US dollar
+يورو=Euro
+جنيه إسترليني=British pound
+ريال سعودي=Saudi riyal
+درهم إماراتي=UAE dirham
+جنيه مصري=Egyptian pound
+دينار أردني=Jordanian dinar
+دينار كويتي=Kuwaiti dinar
+ريال قطري=Qatari riyal
+ليرة تركية=Turkish lira
+دينار عراقي=Iraqi dinar
+ليرة لبنانية=Lebanese pound
+ليرة سورية (جديدة)=Syrian pound (new)
+ين ياباني=Japanese yen
+يوان صيني=Chinese yuan
+روبية هندية=Indian rupee
+دولار كندي=Canadian dollar
+دولار أسترالي=Australian dollar
+فرنك سويسري=Swiss franc
+أسعار تقريبية (لم تُحدَّث بعد). تتحدّث تلقائيًا عند توفر الإنترنت.=Approximate rates (not updated yet). They update automatically when online.
+السعر=Price
+الخصم %=Discount %
+الضريبة %=Tax %
+بعد الخصم=After discount
+قيمة الخصم=Discount amount
+الضريبة=Tax
+الإجمالي=Total
+مبلغ الفاتورة=Bill amount
+عدد الأشخاص=Number of people
+إكرامية %=Tip %
+على كل شخص=Per person
+مبلغ القرض=Loan amount
+الفائدة السنوية %=Annual interest %
+المدة (سنوات)=Term (years)
+القسط الشهري=Monthly payment
+المجموع=Total
+إجمالي الفائدة=Total interest
+الوزن (كغ)=Weight (kg)
+الطول (سم)=Height (cm)
+المؤشر=Index
+التصنيف=Category
+نحافة=Underweight
+وزن طبيعي=Normal weight
+زيادة وزن=Overweight
+سمنة=Obese
+المبلغ=Amount
+الزكاة (2.5%)=Zakat (2.5%)
+تجب إذا بلغ المال النصاب وحال عليه الحول. تحقق من النصاب الحالي.=Due if the wealth reaches the nisab and a lunar year has passed. Check the current nisab.
+من تاريخ (أو تاريخ الميلاد)=From date (or birth date)
+إلى تاريخ=To date
+اختر التاريخين.=Pick both dates.
+عدد الأيام=Number of days
+الفرق=Difference
+الأسابيع=Weeks
+هجري (من)=Hijri (from)
+هجري (إلى)=Hijri (to)
+الرقم=Number
+＋ إضافة=＋ Add
+− طرح=− Subtract
+مسح الكل=Clear all
+العملة (اختياري)=Currency (optional)
+نسخ=Copy
+الرقم كبير جدًا.=Number is too large.
+تم نسخ النتيجة=Result copied
+تم مسح الذاكرة=Memory cleared
+تم النسخ=Copied
+هذا المتصفح لا يدعم الاهتزاز (مثل آيفون)=This browser doesn't support vibration (e.g. iPhone)
+🔄 يتوفر تحديث جديد · اضغط للتحديث=🔄 Update available · tap to refresh
+خطأ=Error`.split("\n").forEach(function(l){var i=l.indexOf("=");EN[l.slice(0,i)]=l.slice(i+1)});
+var PX=[["تم تحديث الأسعار: ","Rates updated: "],["آخر تحديث للأسعار: ","Rates last updated: "],["الذاكرة: ","Memory: "],["انسخ الرابط: ","Copy the link: "],["أسعار تقريبية (لم تُحدَّث بعد). تتحدّث تلقائيًا عند توفر الإنترنت.","Approximate rates (not updated yet). They update automatically when online."],[" · الليرة السورية بالعملة الجديدة (بعد حذف صفرين)."," · Syrian pound shown in the new currency (two zeros removed)."]],orig=new WeakMap();
+function tx(k){if(EN[k])return EN[k];if(k.indexOf(" — ")>0)return k.split(" — ").map(function(x){return EN[x]||x}).join(" — ");var o=k;PX.forEach(function(p){o=o.replace(p[0],p[1])});o=o.replace(/(\d+) سنة، (\d+) شهر، (\d+) يوم/,"$1 y, $2 m, $3 d");return o!==k?o:null}
+function trNode(n){var t=n.data,k=t.trim();if(!k)return;if(S.l==="en"){var e=tx(k);if(e){orig.set(n,t);n.data=t.replace(k,function(){return e})}}else if(orig.has(n)){n.data=orig.get(n);orig.delete(n)}}
+function walk(r){var w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT),n;while(n=w.nextNode())trNode(n)}
+function setLang(l){S.l=l;var d=document.documentElement;d.lang=l;d.dir=l==="en"?"ltr":"rtl";walk(document.body)}
+new MutationObserver(function(ms){if(S.l!=="en")return;ms.forEach(function(m){m.addedNodes.forEach(function(a){a.nodeType===3?trNode(a):a.nodeType===1&&walk(a)});if(m.type==="characterData")trNode(m.target)})}).observe(document.body,{childList:true,subtree:true,characterData:true});
+if(S.l==="en")setLang("en");
 var ibtn=$("ibtn"),ist=$("istep"),ua=navigator.userAgent;
 var iOS=/iphone|ipad|ipod/i.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
 var inApp=/FBAN|FBAV|Instagram|Line\/|MicroMessenger|Snapchat|TikTok/i.test(ua);
