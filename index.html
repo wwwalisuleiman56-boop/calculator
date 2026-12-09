@@ -34,7 +34,7 @@ body{background:radial-gradient(circle at 100% 0%,color-mix(in srgb,var(--op) 42
 .b1{width:340px;height:340px;background:radial-gradient(circle,var(--op),transparent 68%);top:-60px;right:-60px}
 .b2{width:320px;height:320px;background:radial-gradient(circle,var(--eq),transparent 68%);bottom:-60px;left:-60px;animation-delay:-6s}
 @keyframes float{50%{transform:translate(30px,40px) scale(1.15)}}
-.app{position:relative;height:100%;max-width:480px;margin:0 auto;display:flex;flex-direction:column;padding:10px 12px 12px;direction:ltr;overflow-y:auto}
+.app{position:relative;height:100%;max-width:480px;margin:0 auto;display:flex;flex-direction:column;padding:10px 12px 12px;direction:ltr;overflow-y:auto;z-index:1}
 @keyframes in{from{opacity:0;transform:translateY(18px)}}
 .top{flex-shrink:0;display:flex;justify-content:space-between;align-items:center;direction:rtl;padding:2px 4px 8px}
 .brand{font-weight:800;font-size:18px}.brand span{color:var(--op)}
@@ -50,7 +50,7 @@ body{background:radial-gradient(circle at 100% 0%,color-mix(in srgb,var(--op) 42
 .shake{animation:shake .35s}
 @keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
 .sci{flex-shrink:0;display:grid;grid-template-columns:repeat(5,1fr);gap:7px;max-height:0;opacity:0;overflow:hidden;transition:max-height .45s ease,opacity .3s,margin .3s}
-.sci.open{max-height:260px;opacity:1;margin-bottom:9px}
+.sci.open{max-height:300px;opacity:1;margin-bottom:9px}
 .pad{flex-shrink:0;display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
 .k{position:relative;overflow:hidden;border:0;color:var(--key-t);background:var(--key);font-weight:600;box-shadow:var(--shadow);cursor:pointer;transition:transform .12s}
 .pad .k{height:min(10.5vh,70px);min-height:48px;border-radius:var(--r,20px);font-size:25px}
@@ -82,7 +82,7 @@ input,select{-webkit-user-select:text;user-select:text}
 .toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:var(--op);color:#fff;padding:9px 18px;border-radius:14px;z-index:9;animation:in .3s ease both}
 .cvr{display:flex;gap:8px;margin:12px 0}
 .cvr input{flex:1;min-width:0;padding:12px;border-radius:12px;border:0;background:var(--fn);color:var(--text);font-size:22px;direction:ltr;outline:0}
-.cvr select{max-width:44%;padding:10px;border-radius:12px;border:0;background:var(--fn);color:var(--fn-t);font-size:15px}
+.cvr select{max-width:52%;padding:10px;border-radius:12px;border:0;background:var(--fn);color:var(--fn-t);font-size:15px}
 .ci{color:var(--sub);font-size:13px;margin-top:12px}
 .inst{display:none;position:fixed;inset:0;z-index:50;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:28px 24px;text-align:center;background:linear-gradient(160deg,var(--bg1),var(--bg2));color:var(--text);direction:rtl}
 .pre .inst{display:flex}
@@ -94,10 +94,20 @@ input,select{-webkit-user-select:text;user-select:text}
 .istep{display:none;background:var(--panel);border-radius:18px;padding:14px 18px;font-size:16px;line-height:1.9;max-width:340px}
 .istep.show{display:block}
 .iskip{background:none;border:0;color:var(--sub);font-size:14px;text-decoration:underline;margin-top:8px;cursor:pointer}
+.k{touch-action:manipulation}
+.app.sc .pad .k{height:min(8vh,54px);min-height:40px;font-size:22px}
+.app.sc .sci .k{height:38px}
+.app.sc .screen{min-height:150px;position:sticky;top:0;z-index:3;background:color-mix(in srgb,var(--bg1) 80%,var(--op) 20%)}
+:root[data-theme="ice"]{--bg1:#eaf6ff;--bg2:#cfe8fb;--panel:rgba(255,255,255,.78);--text:#0f2a44;--sub:#5b7a99;--key:#fff;--key-t:#0f2a44;--fn:#dcecfb;--sc:#e6f6fb;--shadow:0 6px 16px rgba(30,100,180,.15)}
+#snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+#snow i{position:absolute;top:-12px;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;background:#fff;box-shadow:0 0 4px 1px rgba(100,170,255,.7);opacity:var(--o);animation:fall var(--d) linear var(--l) infinite;will-change:transform}
+@keyframes fall{to{transform:translate3d(var(--w),calc(100vh + 20px),0)}}
+@media (prefers-reduced-motion:reduce){#snow{display:none}}
 </style>
 </head>
 <body>
 <div class="inst" id="inst"><img src="icon-192.png" alt=""><h1>حاسبة نَجم</h1><p>حاسبة علمية كاملة مع محوّل وحدات وعملات، تعمل بدون إنترنت.</p><button class="ibtn" id="ibtn">تثبيت التطبيق</button><div class="istep" id="istep"></div><button class="iskip" id="iskip">فتح بدون تثبيت</button></div>
+<div id="snow" aria-hidden="true"></div>
 <div class="app">
   <div class="top">
     <div class="brand">حاسبة <span>نَجم</span></div>
@@ -230,7 +240,7 @@ function ins(s){
 
 /* ===== بناء الأزرار ===== */
 function attach(b,fn){
-  b.addEventListener("pointerdown",function(e){
+  b.addEventListener("click",function(e){
     var r=b.getBoundingClientRect(),s=document.createElement("span"),d=Math.max(r.width,r.height)/3;
     s.className="rip";s.style.cssText="width:"+d+"px;height:"+d+"px;left:"+(e.clientX-r.left-d/2)+"px;top:"+(e.clientY-r.top-d/2)+"px";
     b.appendChild(s);setTimeout(function(){s.remove()},600);
@@ -263,7 +273,7 @@ function buildSci(){sci.forEach(function(a,i){
 requestAnimationFrame(function(){setTimeout(buildSci,0)});
 
 /* ===== أزرار علوية ===== */
-$("sb").onclick=function(){var o=$("sci").classList.toggle("open");this.classList.toggle("on",o);store("najm_s",o?"1":"0")};
+$("sb").onclick=function(){var o=$("sci").classList.toggle("open");document.querySelector(".app").classList.toggle("sc",o);this.classList.toggle("on",o);store("najm_s",o?"1":"0")};
 $("mb").onclick=function(){mode=mode==="DEG"?"RAD":"DEG";this.textContent=mode;store("najm_m",mode);show()};
 $("hb").onclick=function(){$("hist").classList.add("open")};
 $("hx").onclick=function(){$("hist").classList.remove("open")};
@@ -295,10 +305,10 @@ document.addEventListener("keydown",function(e){
 /* ===== استرجاع الإعدادات ===== */
 var th=store("najm_t");if(th)document.documentElement.setAttribute("data-theme",th);
 if(store("najm_m")==="RAD"){mode="RAD";$("mb").textContent="RAD"}
-if(store("najm_s")==="1"){$("sci").classList.add("open");$("sb").classList.add("on")}
+if(store("najm_s")==="1"){$("sci").classList.add("open");document.querySelector(".app").classList.add("sc");$("sb").classList.add("on")}
 try{hist=JSON.parse(store("najm_h")||"[]")}catch(e){hist=[]}
-var S={t:"auto",c:0,r:1,h:1},mem=0;
-var PAL=[["#6c5ce7","#00b894"],["#0984e3","#00cec9"],["#e84393","#f59e0b"],["#10b981","#3b82f6"],["#f97316","#ef4444"],["#8b5cf6","#ec4899"]],RD=["10px","20px","34px"];
+var S={t:"auto",c:0,r:1,h:1,w:1},mem=0;
+var PAL=[["#6c5ce7","#00b894"],["#0984e3","#00cec9"],["#e84393","#f59e0b"],["#10b981","#3b82f6"],["#f97316","#ef4444"],["#8b5cf6","#ec4899"],["#0ea5e9","#22d3ee"],["#d4a017","#f97316"],["#dc2626","#fb7185"],["#14b8a6","#84cc16"]],RD=["10px","20px","34px"];
 try{S=Object.assign(S,JSON.parse(store("najm_s2")||"{}"))}catch(e){}
 function apply(){var r=document.documentElement,P=PAL[S.c]||PAL[0],st=r.style;
   st.setProperty("--op",P[0]);st.setProperty("--eq",P[1]);st.setProperty("--fn-t",P[0]);st.setProperty("--sc-t",P[1]);st.setProperty("--r",RD[S.r]);
@@ -307,9 +317,10 @@ function save(){store("najm_s2",JSON.stringify(S));apply();renderSet()}
 function renderSet(){var sb=$("sbody");sb.innerHTML="";
   function row(t){var d=document.createElement("div");d.innerHTML="<h4></h4><div class=chips></div>";d.firstChild.textContent=t;sb.appendChild(d);return d.lastChild}
   function chip(l,on,fn){var b=document.createElement("button");b.className="chip"+(on?" on":"");b.textContent=l;b.onclick=fn;return b}
-  var r=row("المظهر");[["auto","تلقائي"],["light","فاتح"],["dark","داكن"],["black","أسود"]].forEach(function(m){r.appendChild(chip(m[1],S.t===m[0],function(){S.t=m[0];save()}))});
+  var r=row("المظهر");[["auto","تلقائي"],["light","فاتح"],["dark","داكن"],["black","أسود"],["ice","جليدي"]].forEach(function(m){r.appendChild(chip(m[1],S.t===m[0],function(){S.t=m[0];save()}))});
   r=row("اللون");PAL.forEach(function(p,i){var b=document.createElement("button");b.className="sw"+(S.c===i?" on":"");b.style.background="linear-gradient(135deg,"+p[0]+","+p[1]+")";b.onclick=function(){S.c=i;save()};r.appendChild(b)});
   r=row("شكل الأزرار");["حادة","عادية","دائرية"].forEach(function(l,i){r.appendChild(chip(l,S.r===i,function(){S.r=i;save()}))});
+  r=row("أجواء الشتاء");[["❄️ ثلج",1],["بدون",0]].forEach(function(o){r.appendChild(chip(o[0],S.w===o[1],function(){S.w=o[1];snow();save()}))});
   r=row("الاهتزاز عند اللمس");[["مفعّل",1],["متوقف",0]].forEach(function(o){r.appendChild(chip(o[0],S.h===o[1],function(){S.h=o[1];save()}))});
 }
 $("sx").onclick=function(){$("set").classList.remove("open")};
@@ -337,9 +348,12 @@ var CV={
 };
 var TEMP=["مئوية °C","فهرنهايت °F","كلفن K"];
 var CUR=["USD","EUR","GBP","SAR","AED","EGP","JOD","KWD","QAR","TRY","IQD","LBP","SYP","JPY","CNY","INR","CAD","AUD","CHF"];
-var FB={USD:1,EUR:.92,GBP:.79,SAR:3.75,AED:3.6725,EGP:48,JOD:.709,KWD:.307,QAR:3.64,TRY:34,IQD:1310,LBP:89500,SYP:13000,JPY:150,CNY:7.2,INR:84,CAD:1.38,AUD:1.52,CHF:.88};
+var FB={USD:1,EUR:.92,GBP:.79,SAR:3.75,AED:3.6725,EGP:48,JOD:.709,KWD:.307,QAR:3.64,TRY:34,IQD:1310,LBP:89500,SYP:120,JPY:150,CNY:7.2,INR:84,CAD:1.38,AUD:1.52,CHF:.88};
+function nfx(r){var o=Object.assign({},FB,r);if(o.SYP>1000)o.SYP=o.SYP/100;return o}
+var CURN={USD:"دولار أمريكي",EUR:"يورو",GBP:"جنيه إسترليني",SAR:"ريال سعودي",AED:"درهم إماراتي",EGP:"جنيه مصري",JOD:"دينار أردني",KWD:"دينار كويتي",QAR:"ريال قطري",TRY:"ليرة تركية",IQD:"دينار عراقي",LBP:"ليرة لبنانية",SYP:"ليرة سورية (جديدة)",JPY:"ين ياباني",CNY:"يوان صيني",INR:"روبية هندية",CAD:"دولار كندي",AUD:"دولار أسترالي",CHF:"فرنك سويسري"};
+var SYN=" · الليرة السورية بالعملة الجديدة (بعد حذف صفرين).";
 var rates=FB,rinfo="أسعار تقريبية (لم تُحدَّث بعد). تتحدّث تلقائيًا عند توفر الإنترنت.",cat="الطول";
-try{var sv=JSON.parse(store("najm_fx")||"null");if(sv&&sv.r){rates=Object.assign({},FB,sv.r);rinfo="آخر تحديث للأسعار: "+sv.d}}catch(e){}
+try{var sv=JSON.parse(store("najm_fx")||"null");if(sv&&sv.r){rates=nfx(sv.r);rinfo="آخر تحديث للأسعار: "+sv.d}}catch(e){}
 function cvNames(){return cat==="العملات"?CUR:cat==="الحرارة"?TEMP:Object.keys(CV[cat])}
 function conv(v,f,t){
   if(cat==="الحرارة"){var c=f===0?v:f===1?(v-32)*5/9:v-273.15;return t===0?c:t===1?c*9/5+32:c+273.15}
@@ -349,8 +363,8 @@ function conv(v,f,t){
 function fetchFX(){
   var ac=new AbortController();setTimeout(function(){ac.abort()},6000);
   fetch("https://open.er-api.com/v6/latest/USD",{signal:ac.signal}).then(function(r){return r.json()}).then(function(d){
-    if(d&&d.rates){rates=Object.assign({},FB,d.rates);var dt=(d.time_last_update_utc||"").slice(5,16);rinfo="تم تحديث الأسعار: "+dt;
-      store("najm_fx",JSON.stringify({r:d.rates,d:dt}));if(cat==="العملات"&&$("ca")){$("cinfo").textContent=rinfo;cvRun()}}
+    if(d&&d.rates){rates=nfx(d.rates);var dt=(d.time_last_update_utc||"").slice(5,16);rinfo="تم تحديث الأسعار: "+dt;
+      store("najm_fx",JSON.stringify({r:d.rates,d:dt}));if(cat==="العملات"&&$("ca")){$("cinfo").textContent=rinfo+SYN;cvRun()}}
   }).catch(function(){});
 }
 function mkChip(l,on,fn){var b=document.createElement("button");b.className="chip"+(on?" on":"");b.textContent=l;b.onclick=fn;return b}
@@ -369,7 +383,7 @@ function renderConv(){
   w.innerHTML='<div class="cvr"><input id="ca" inputmode="decimal" value="1"><select id="cs1"></select></div><button class="chip" id="csw">⇅ تبديل</button><div class="cvr"><input id="cb" readonly><select id="cs2"></select></div><p class="ci" id="cinfo"></p>';
   c.appendChild(w);
   var n=cvNames();
-  [$("cs1"),$("cs2")].forEach(function(sel,j){n.forEach(function(x){var o=document.createElement("option");o.textContent=x;o.value=x;sel.appendChild(o)});
+  [$("cs1"),$("cs2")].forEach(function(sel,j){n.forEach(function(x){var o=document.createElement("option");o.textContent=(cat==="العملات"&&CURN[x])?x+" — "+CURN[x]:x;o.value=x;sel.appendChild(o)});
     sel.selectedIndex=cat==="العملات"?(j?3:0):Math.min(j,n.length-1);sel.onchange=cvRun});
   $("ca").oninput=function(){
     var el=this,pos=el.selectionStart,before=el.value.slice(0,pos).replace(/[^0-9٠-٩۰-۹.٫،]/g,"").length;
@@ -379,7 +393,7 @@ function renderConv(){
     try{el.setSelectionRange(i,i)}catch(e){}
     cvRun()};
   $("csw").onclick=function(){var a=$("cs1").selectedIndex;$("cs1").selectedIndex=$("cs2").selectedIndex;$("cs2").selectedIndex=a;cvRun()};
-  $("cinfo").textContent=cat==="العملات"?rinfo:"";
+  $("cinfo").textContent=cat==="العملات"?rinfo+SYN:"";
   cvRun();
 }
 $("vb").onclick=function(){renderConv();$("cv").classList.add("open");if(cat==="العملات")fetchFX()};
@@ -398,6 +412,11 @@ ibtn.onclick=function(){
 window._onins=done;if(window._ins)done();
 $("iskip").onclick=function(){document.documentElement.classList.remove("pre")};
 apply();show();
+function snow(){var el=$("snow");el.innerHTML="";if(!S.w)return;var n=Math.min(24,Math.round(innerWidth/16));
+  for(var i=0;i<n;i++){var f=document.createElement("i");
+    f.style.cssText="--x:"+(Math.random()*100)+"%;--s:"+(2+Math.random()*4)+"px;--o:"+(.45+Math.random()*.5)+";--d:"+(9+Math.random()*10)+"s;--l:-"+(Math.random()*18)+"s;--w:"+(Math.random()*80-40)+"px";
+    el.appendChild(f)}}
+setTimeout(snow,700);
 setTimeout(function(){renderSet();renderHist()},400);
 })();
 </script>
