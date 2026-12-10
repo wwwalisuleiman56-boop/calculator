@@ -333,7 +333,7 @@ var th=store("najm_t");if(th)document.documentElement.setAttribute("data-theme",
 if(store("najm_m")==="RAD"){mode="RAD";$("mb").textContent="RAD"}
 if(store("najm_s")==="1"){$("sci").classList.add("open");document.querySelector(".app").classList.add("sc");$("sb").classList.add("on")}
 try{hist=JSON.parse(store("najm_h")||"[]")}catch(e){hist=[]}
-var VER=16;
+var VER=17;
 var S={t:"auto",c:0,r:1,h:1,w:1,n:0,s:0,l:"ar"},mem=0;
 var PAL=[["#6c5ce7","#00b894"],["#0984e3","#00cec9"],["#e84393","#f59e0b"],["#10b981","#3b82f6"],["#f97316","#ef4444"],["#8b5cf6","#ec4899"],["#0ea5e9","#22d3ee"],["#d4a017","#f97316"],["#dc2626","#fb7185"],["#14b8a6","#84cc16"],["#d4a017","#0f766e"],["#e11d74","#f59e0b"]],RD=["10px","20px","34px"];
 var sv0={};try{sv0=JSON.parse(store("najm_s2")||"{}");S=Object.assign(S,sv0)}catch(e){}
@@ -650,8 +650,8 @@ var EN={};`حاسبة=Najm
 🔄 يتوفر تحديث جديد · اضغط للتحديث=🔄 Update available · tap to refresh
 خطأ=Error`.split("\n").forEach(function(l){var i=l.indexOf("=");EN[l.slice(0,i)]=l.slice(i+1)});
 var PX=[["تم تحديث الأسعار: ","Rates updated: "],["آخر تحديث للأسعار: ","Rates last updated: "],["الذاكرة: ","Memory: "],["انسخ الرابط: ","Copy the link: "],["أسعار تقريبية (لم تُحدَّث بعد). تتحدّث تلقائيًا عند توفر الإنترنت.","Approximate rates (not updated yet). They update automatically when online."],[" · الليرة السورية بالعملة الجديدة (بعد حذف صفرين)."," · Syrian pound shown in the new currency (two zeros removed)."]],orig=new WeakMap();
-function tx(k){if(EN[k])return EN[k];if(k.indexOf(" — ")>0)return k.split(" — ").map(function(x){return EN[x]||x}).join(" — ");var o=k;PX.forEach(function(p){o=o.replace(p[0],p[1])});o=o.replace(/(\d+) سنة، (\d+) شهر، (\d+) يوم/,"$1 y, $2 m, $3 d");return o!==k?o:null}
-function trNode(n){var t=n.data,k=t.trim();if(!k)return;if(S.l==="en"){var e=tx(k);if(e){orig.set(n,t);n.data=t.replace(k,function(){return e})}}else if(orig.has(n)){n.data=orig.get(n);orig.delete(n)}}
+function tx(k){if(EN[k])return EN[k];var o=k;if(k.indexOf(" — ")>0){o=k.split(" — ").map(function(x){return EN[x]||x}).join(" — ");return o!==k?o:null}PX.forEach(function(p){o=o.replace(p[0],p[1])});o=o.replace(/(\d+) سنة، (\d+) شهر، (\d+) يوم/,"$1 y, $2 m, $3 d");return o!==k?o:null}
+function trNode(n){var p=n.parentNode;if(!p||p.nodeName==="SCRIPT"||p.nodeName==="STYLE")return;var t=n.data,k=t.trim();if(!k)return;if(S.l==="en"){var e=tx(k);if(e&&e!==k){orig.set(n,t);n.data=t.replace(k,function(){return e})}}else if(orig.has(n)){n.data=orig.get(n);orig.delete(n)}}
 function walk(r){var w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT),n;while(n=w.nextNode())trNode(n)}
 function setLang(l){S.l=l;var d=document.documentElement;d.lang=l;d.dir=l==="en"?"ltr":"rtl";walk(document.body)}
 new MutationObserver(function(ms){if(S.l!=="en")return;ms.forEach(function(m){m.addedNodes.forEach(function(a){a.nodeType===3?trNode(a):a.nodeType===1&&walk(a)});if(m.type==="characterData")trNode(m.target)})}).observe(document.body,{childList:true,subtree:true,characterData:true});
